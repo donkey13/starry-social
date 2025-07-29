@@ -1,34 +1,83 @@
 import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
+import { CurvedBottomBar } from 'react-native-curved-bottom-bar';
+import { Icon, Text } from '@ui-kitten/components';
+import { Dimensions, TouchableOpacity, ViewStyle } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import ProfileScreen from '../screens/Profile';
-import { BottomNavigation, BottomNavigationTab } from '@ui-kitten/components';
+import SellScreen from '../screens/SellScreen';
+import SellSVG from '../assets/sell_index.svg';
 
+interface TabProps {
+    routeName: string;
+    selectedTab: string;
+    navigate: (routeName: string) => void;
+}
 
-const { Navigator, Screen } = createBottomTabNavigator();
-
-
-
-const BottomTabBar = ({ navigation, state }: { navigation: any; state: any }) => (
-    <BottomNavigation
-        selectedIndex={state.index}
-        onSelect={index => navigation.navigate(state.routeNames[index])}>
-        <BottomNavigationTab title='首页' />
-        <BottomNavigationTab title='我的' />
-    </BottomNavigation>
-);
-
-const TabNavigator = () => (
-    <Navigator tabBar={props => <BottomTabBar {...props} />}>
-        <Screen name='Home' component={HomeScreen} />
-        <Screen name='My' component={ProfileScreen} />
-    </Navigator>
-);
-
+interface CircleProps {
+    selectedTab: string;
+    navigate: (routeName: string) => void;
+}
 
 export const AppNavigator = () => (
     <NavigationContainer>
-        <TabNavigator />
+        <CurvedBottomBar.Navigator
+            type="UP"
+            height={70}
+            width={Dimensions.get('window').width}
+            circleWidth={50}
+            bgColor="white"
+            borderTopLeftRight={true}
+            borderColor="#eee"
+            borderWidth={0}
+            id="main"
+            circlePosition="CENTER"
+            initialRouteName="Home"
+            style={{ borderTopColor: '#eee', borderTopWidth: 0 } as ViewStyle}
+            renderCircle={({ selectedTab, navigate }: CircleProps) => (
+                <TouchableOpacity
+                    style={{
+                        top: -20,
+                        width: 60,
+                        height: 60,
+                        borderRadius: 30,
+                        backgroundColor: 'white',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 4 },
+                        shadowOpacity: 0.4,
+                        shadowRadius: 5,
+                        elevation: 8,
+                    }}
+                    onPress={() => navigate('Sell')}
+                >
+                    <SellSVG width={50} height={50} />
+                </TouchableOpacity>
+            )}
+            tabBar={({ routeName, selectedTab, navigate }: TabProps) => {
+                const color = selectedTab === routeName ? '#f1d35b' : '#999';
+                const icon = routeName === 'Home' ? 'home-outline' : 'person-outline';
+
+                return (
+                    <TouchableOpacity
+                        onPress={() => navigate(routeName)}
+                        style={{ alignItems: 'center', justifyContent: 'center' }}
+                    >
+                        <Icon name={icon} fill={color} style={{ width: 24, height: 24 }} />
+                        <Text style={{ color, marginTop: 4 }}>{routeName == 'Home' ? '首页' : '我的'}</Text>
+                    </TouchableOpacity>
+                );
+            }}
+            shadowStyle={{}}
+            screenListeners={{}}
+            screenOptions={{}}
+            defaultScreenOptions={{}}
+            backBehavior="initialRoute"
+        >
+            <CurvedBottomBar.Screen options={{ headerTitle: '首页' }} name="Home" position="LEFT" component={HomeScreen} />
+            <CurvedBottomBar.Screen options={{ headerShown: false }} name="Sell" component={SellScreen} />
+            <CurvedBottomBar.Screen options={{ headerTitle: '我的' }} name="My" position="RIGHT" component={ProfileScreen} />
+        </CurvedBottomBar.Navigator>
     </NavigationContainer>
 );
