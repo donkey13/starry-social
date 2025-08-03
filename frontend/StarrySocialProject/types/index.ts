@@ -1,0 +1,16 @@
+import { ImageSourcePropType, ImageStyle } from 'react-native';
+
+export const levelImages: Record<number, ImageSourcePropType> = {
+    1: require('../assets/mock_user_stuff/silver_member.png'),
+    2: require('../assets/mock_user_stuff/golden_member.png'),
+};
+
+export type UserLevelImage = {
+    level: number | 1
+    style?: ImageStyle
+}
+
+export type IconProps = {
+    name: string,
+    color?: string | "#404040",
+}

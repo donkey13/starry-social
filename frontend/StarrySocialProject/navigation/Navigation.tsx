@@ -65,7 +65,7 @@ export const AppNavigator = () => (
                         style={{ alignItems: 'center', justifyContent: 'center' }}
                     >
                         <Icon name={icon} fill={color} style={{ width: 24, height: 24 }} />
-                        <Text style={{ color, marginTop: 4 }}>{routeName == 'Home' ? '首页' : '我的'}</Text>
+                        <Text style={{ marginTop: 4, fontSize: 12 }}>{routeName == 'Home' ? '首页' : '我的'}</Text>
                     </TouchableOpacity>
                 );
             }}
@@ -75,9 +75,9 @@ export const AppNavigator = () => (
             defaultScreenOptions={{}}
             backBehavior="initialRoute"
         >
-            <CurvedBottomBar.Screen options={{ headerTitle: '首页' }} name="Home" position="LEFT" component={HomeScreen} />
+            <CurvedBottomBar.Screen options={{ headerShown: false }} name="Home" position="LEFT" component={HomeScreen} />
             <CurvedBottomBar.Screen options={{ headerShown: false }} name="Sell" component={SellScreen} />
-            <CurvedBottomBar.Screen options={{ headerTitle: '我的' }} name="My" position="RIGHT" component={ProfileScreen} />
+            <CurvedBottomBar.Screen options={{ headerShown: false }} name="My" position="RIGHT" component={ProfileScreen} />
         </CurvedBottomBar.Navigator>
     </NavigationContainer>
 );
