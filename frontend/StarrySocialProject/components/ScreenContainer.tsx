@@ -10,7 +10,7 @@ type Props = {
 };
 
 
-const ScreenContainer: React.FC<Props> = ({ children, padding = 16, style }) => {
+const ScreenContainer: React.FC<Props> = ({ children, padding = 0, style }) => {
     const insets = useSafeAreaInsets();
 
     return (

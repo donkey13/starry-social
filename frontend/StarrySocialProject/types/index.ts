@@ -14,3 +14,13 @@ export type IconProps = {
     name: string,
     color?: string | "#404040",
 }
+
+export type ProductDetailProp = {
+    id: string,
+    title: string,
+    price: number,
+    discount: number,
+    subtitle: string,
+    productTitleImage: string,
+    productImages: string[]
+}

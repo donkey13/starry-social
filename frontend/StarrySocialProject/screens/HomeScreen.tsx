@@ -1,13 +1,16 @@
 import React from 'react';
-import { StyleSheet, View, Image, TouchableOpacity, Dimensions } from 'react-native';
+import { StyleSheet, View, Image, TouchableOpacity, Dimensions, ScrollView } from 'react-native';
 import { Text } from '@ui-kitten/components';
 import ScreenContainer from '../components/ScreenContainer';
-import { Icon, IconElement, Avatar, Input, ViewPager, Layout } from '@ui-kitten/components';
+import { Icon, IconElement, Avatar, Input, ViewPager, Layout, Card } from '@ui-kitten/components';
 import { moderateScale } from '../utils/scale';
-import type { IconProps, UserLevelImage } from '../types'
+import type { IconProps, UserLevelImage, ProductDetailProp } from '../types'
 import { levelImages } from '../types'
+// mock product list
+import products from '../assets/reference/products.ts'
 
-
+// use strong typed declaration
+const typedProducts: ProductDetailProp[] = products;
 
 export const IconSimpleUsageShowcase = (props: IconProps): IconElement => (
     <Icon
@@ -34,7 +37,7 @@ const BannerViewPager = (props: any) => {
             selectedIndex={selectedIndex}
             shouldLoadComponent={shouldLoadComponent}
             onSelect={index => setSelectedIndex(index)}
-            style={props.style}
+            style={[props.style]}
         >
             <Layout
                 level='2'
@@ -50,6 +53,31 @@ const BannerViewPager = (props: any) => {
             </Layout>
         </ViewPager>
     )
+}
+
+const ProductContainer = ({ style, ...prop }: ProductDetailProp & { style?: any }) => {
+    // only for mock, use static internet location in production
+    return (
+        <View style={{
+            width: Dimensions.get('window').width / 2 - 5, marginBottom: 0, padding: 2,
+            margin: 0, backgroundColor: "#fff",
+            borderTopLeftRadius: moderateScale(10), borderTopRightRadius: moderateScale(10),
+            marginTop: moderateScale(10)
+        }}>
+            <Image style={{
+                height: Dimensions.get('window').width / 2 - 10,
+                width: Dimensions.get('window').width / 2 - 10, resizeMode: 'stretch',
+                borderTopLeftRadius: moderateScale(8), borderTopRightRadius: moderateScale(8)
+            }} source={{ uri: prop.productTitleImage }} />
+            <View style={{ padding: moderateScale(6) }}>
+                <Text style={{ fontWeight: '400', marginTop: moderateScale(8), fontSize: moderateScale(20) }}>{prop.title}</Text>
+                <Text style={{ fontWeight: '400', color: '#c8c6c6', marginTop: moderateScale(8) }}>{prop.subtitle}</Text>
+                <View style={{ marginTop: moderateScale(10), display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ fontSize: moderateScale(18) }}>￥{(prop.price * prop.discount).toFixed(2)}</Text>
+                    <Text style={{ fontSize: moderateScale(16), color: "#c8c6c6", marginLeft: moderateScale(10), textDecorationLine: 'line-through' }}>￥{(prop.price).toFixed(2)}</Text>
+                </View>
+            </View>
+        </View>)
 }
 
 
@@ -88,13 +116,18 @@ const styles = StyleSheet.create({
         // marginLeft: moderateScale(-15.5)
     },
     homeBannerContainer: {
-        marginTop: moderateScale(.5)
+        marginTop: moderateScale(10)
     },
     tab: {
         height: 192,
         alignItems: 'center',
         justifyContent: 'center',
     },
+    productList: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+    }
 });
 
 export default function HomeScreen() {
@@ -109,36 +142,67 @@ export default function HomeScreen() {
 
     return (
         <ScreenContainer>
-            <View style={styles.row}>
-                <IconSimpleUsageShowcase name='pin-outline' /> <Text style={{ fontSize: moderateScale(17), marginLeft: 10 }}>白桦林居</Text>
-            </View>
-            <View style={[styles.common, styles.userView]}>
-                <View style={styles.userView}>
-                    <Avatar size='giant' source={require('../assets/mock_avatar.png')} />
-                    <View
-                        style={{
-                            marginLeft: moderateScale(15),
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'flex-start',
-                            alignItems: 'flex-start',
-                            marginTop: moderateScale(4)
-                        }}
-                    >
-                        <Text style={{ fontSize: moderateScale(18), fontWeight: 'medium' }}>负势</Text>
-                        <UserLevelImage level={1} style={styles.userLevel} />
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: moderateScale(50) }} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}>
+                <View style={{ padding: 16 }}>
+                    <View style={styles.row}>
+                        <IconSimpleUsageShowcase name='pin-outline' />
+                        <Text style={{ fontSize: moderateScale(17), marginLeft: 10 }}>白桦林居</Text>
+                    </View>
+                    <View style={[styles.common, styles.userView]}>
+                        <View style={styles.userView}>
+                            <Avatar size='giant' source={require('../assets/mock_avatar.png')} />
+                            <View
+                                style={{
+                                    marginLeft: moderateScale(15),
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'flex-start',
+                                    alignItems: 'flex-start',
+                                    marginTop: moderateScale(4)
+                                }}
+                            >
+                                <Text style={{ fontSize: moderateScale(18), fontWeight: 'medium' }}>负势</Text>
+                                <UserLevelImage level={1} style={styles.userLevel} />
+                            </View>
+                        </View>
+                        <IconSimpleUsageShowcase name='message-circle-outline' />
+                    </View>
+                    <View style={{ zIndex: 1 }}>
+                        <Input
+                            placeholder='服务、商品'
+                            value={searchValue}
+                            onChangeText={nextValue => setSearchValue(nextValue)}
+                            style={[styles.searchValueInput, styles.common]}
+                            accessoryRight={SearchIcon}
+                        />
+                    </View>
+                    <View style={{ zIndex: 0 }}>
+                        <BannerViewPager style={styles.homeBannerContainer} />
                     </View>
                 </View>
-                <IconSimpleUsageShowcase name='message-circle-outline' />
-            </View>
-            <Input
-                placeholder='服务、商品'
-                value={searchValue}
-                onChangeText={nextValue => setSearchValue(nextValue)}
-                style={[styles.searchValueInput, styles.common]}
-                accessoryRight={SearchIcon}
-            />
-            <BannerViewPager style={styles.homeBannerContainer} />
+                <View style={styles.productList}>
+                    {
+                        typedProducts.map((element: ProductDetailProp) => (
+                            <ProductContainer
+                                key={element.id}
+                                {...element}
+                            />
+                        ))
+                    }
+                </View>
+                {/* <FlatList
+                data={typedProducts}
+                keyExtractor={(item) => item.id}
+                contentContainerStyle={{ marginTop: moderateScale(.8) }}
+                numColumns={2}
+                renderItem={({ item }) => (
+                    <ProductContainer
+                        {...item}
+                    />
+                )}
+                ItemSeparatorComponent={() => <View style={{ height: 20 }} />}
+            /> */}
+            </ScrollView>
         </ScreenContainer>
     );
 }
