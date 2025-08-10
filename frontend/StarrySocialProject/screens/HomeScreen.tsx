@@ -8,6 +8,19 @@ import type { IconProps, UserLevelImage, ProductDetailProp } from '../types'
 import { levelImages } from '../types'
 // mock product list
 import products from '../assets/reference/products.ts'
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types/index.ts'
+
+// home prop declaration
+type HomeScreenNavigationProp = NativeStackNavigationProp<
+    RootStackParamList,
+    'MainTabs'
+>;
+
+// home props
+type Props = {
+    navigation: HomeScreenNavigationProp;
+};
 
 // use strong typed declaration
 const typedProducts: ProductDetailProp[] = products;
@@ -130,11 +143,15 @@ const styles = StyleSheet.create({
     }
 });
 
-export default function HomeScreen() {
+export default function HomeScreen({ navigation }: Props) {
     const [searchValue, setSearchValue] = React.useState('');
+    // search input ref
+    const inputRef = React.useRef<Input>(null)
 
     const SearchIcon = (props: any) => (
-        <TouchableOpacity onPress={() => console.log(searchValue)}>
+        <TouchableOpacity
+        // onPress={() => console.log(searchValue)}
+        >
             <Icon {...props} name='search-outline' />
         </TouchableOpacity>
     );
@@ -143,7 +160,7 @@ export default function HomeScreen() {
     return (
         <ScreenContainer>
             <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: moderateScale(50) }} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}>
-                <View style={{ padding: 16 }}>
+                <View style={{ padding: moderateScale(16) }}>
                     <View style={styles.row}>
                         <IconSimpleUsageShowcase name='pin-outline' />
                         <Text style={{ fontSize: moderateScale(17), marginLeft: 10 }}>白桦林居</Text>
@@ -169,9 +186,15 @@ export default function HomeScreen() {
                     </View>
                     <View style={{ zIndex: 1 }}>
                         <Input
+                            ref={inputRef}
                             placeholder='服务、商品'
                             value={searchValue}
-                            onChangeText={nextValue => setSearchValue(nextValue)}
+                            // no need for input the keywords, we use another screen to handle the search function
+                            // onChangeText={nextValue => setSearchValue(nextValue)}
+                            onFocus={() => {
+                                inputRef.current?.blur()
+                                navigation.navigate('Search')
+                            }}
                             style={[styles.searchValueInput, styles.common]}
                             accessoryRight={SearchIcon}
                         />

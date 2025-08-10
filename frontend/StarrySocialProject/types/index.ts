@@ -24,3 +24,14 @@ export type ProductDetailProp = {
     productTitleImage: string,
     productImages: string[]
 }
+
+export type RootStackParamList = {
+    MainTabs: undefined;
+    Search: undefined;
+};
+
+export type GradientTextProp = {
+    content: string,
+    colors: string[],
+    fontSize: number
+}

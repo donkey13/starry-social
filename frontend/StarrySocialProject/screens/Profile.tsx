@@ -2,7 +2,7 @@ import React from 'react';
 import { Layout, Text, Button } from '@ui-kitten/components';
 import  ScreenContainer  from '../components/ScreenContainer';
 
-export default function HomeScreen() {
+export default function ProfileScreen() {
     return (
         <ScreenContainer>
             <Layout>

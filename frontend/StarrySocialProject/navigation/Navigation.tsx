@@ -6,7 +6,11 @@ import { Dimensions, TouchableOpacity, ViewStyle } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import ProfileScreen from '../screens/Profile';
 import SellScreen from '../screens/SellScreen';
+import Search from '../screens/Search'
 import SellSVG from '../assets/sell_index.svg';
+import { createStackNavigator } from '@react-navigation/stack';
+
+const Stack = createStackNavigator();
 
 interface TabProps {
     routeName: string;
@@ -19,8 +23,8 @@ interface CircleProps {
     navigate: (routeName: string) => void;
 }
 
-export const AppNavigator = () => (
-    <NavigationContainer>
+const BottomTabs = () => {
+    return (
         <CurvedBottomBar.Navigator
             type="UP"
             height={70}
@@ -79,5 +83,14 @@ export const AppNavigator = () => (
             <CurvedBottomBar.Screen options={{ headerShown: false }} name="Sell" component={SellScreen} />
             <CurvedBottomBar.Screen options={{ headerShown: false }} name="My" position="RIGHT" component={ProfileScreen} />
         </CurvedBottomBar.Navigator>
+    )
+}
+
+export const AppNavigator = () => (
+    <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="MainTabs" component={BottomTabs} />
+            <Stack.Screen name="Search" component={Search} />
+        </Stack.Navigator>
     </NavigationContainer>
 );
