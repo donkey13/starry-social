@@ -1,0 +1,15 @@
+{
+    "components": {
+        "Button": {
+            "meta": {
+                "appearances": {
+                    "filled": {
+                        "mapping": {
+                            "textColor": "black"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

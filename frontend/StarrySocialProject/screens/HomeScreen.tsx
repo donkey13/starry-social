@@ -6,8 +6,10 @@ import { Icon, IconElement, Avatar, Input, ViewPager, Layout, Card } from '@ui-k
 import { moderateScale } from '../utils/scale';
 import type { IconProps, UserLevelImage, ProductDetailProp } from '../types'
 import { levelImages } from '../types'
+import ProductContainer from '../components/ProductContainer.tsx';
+
 // mock product list
-import products from '../assets/reference/products.ts'
+import products from '../assets/reference/Products.ts'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/index.ts'
 
@@ -68,30 +70,30 @@ const BannerViewPager = (props: any) => {
     )
 }
 
-const ProductContainer = ({ style, ...prop }: ProductDetailProp & { style?: any }) => {
-    // only for mock, use static internet location in production
-    return (
-        <View style={{
-            width: Dimensions.get('window').width / 2 - 5, marginBottom: 0, padding: 2,
-            margin: 0, backgroundColor: "#fff",
-            borderTopLeftRadius: moderateScale(10), borderTopRightRadius: moderateScale(10),
-            marginTop: moderateScale(10)
-        }}>
-            <Image style={{
-                height: Dimensions.get('window').width / 2 - 10,
-                width: Dimensions.get('window').width / 2 - 10, resizeMode: 'stretch',
-                borderTopLeftRadius: moderateScale(8), borderTopRightRadius: moderateScale(8)
-            }} source={{ uri: prop.productTitleImage }} />
-            <View style={{ padding: moderateScale(6) }}>
-                <Text style={{ fontWeight: '400', marginTop: moderateScale(8), fontSize: moderateScale(20) }}>{prop.title}</Text>
-                <Text style={{ fontWeight: '400', color: '#c8c6c6', marginTop: moderateScale(8) }}>{prop.subtitle}</Text>
-                <View style={{ marginTop: moderateScale(10), display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={{ fontSize: moderateScale(18) }}>￥{(prop.price * prop.discount).toFixed(2)}</Text>
-                    <Text style={{ fontSize: moderateScale(16), color: "#c8c6c6", marginLeft: moderateScale(10), textDecorationLine: 'line-through' }}>￥{(prop.price).toFixed(2)}</Text>
-                </View>
-            </View>
-        </View>)
-}
+// const ProductContainer = ({ style, ...prop }: ProductDetailProp & { style?: any }) => {
+//     // only for mock, use static internet location in production
+//     return (
+//         <View style={{
+//             width: Dimensions.get('window').width / 2 - 5, marginBottom: 0, padding: 2,
+//             margin: 0, backgroundColor: "#fff",
+//             borderTopLeftRadius: moderateScale(10), borderTopRightRadius: moderateScale(10),
+//             marginTop: moderateScale(10)
+//         }}>
+//             <Image style={{
+//                 height: Dimensions.get('window').width / 2 - 10,
+//                 width: Dimensions.get('window').width / 2 - 10, resizeMode: 'stretch',
+//                 borderTopLeftRadius: moderateScale(8), borderTopRightRadius: moderateScale(8)
+//             }} source={{ uri: prop.productTitleImage }} />
+//             <View style={{ padding: moderateScale(6) }}>
+//                 <Text style={{ fontWeight: '400', marginTop: moderateScale(8), fontSize: moderateScale(20) }}>{prop.title}</Text>
+//                 <Text style={{ fontWeight: '400', color: '#c8c6c6', marginTop: moderateScale(8) }}>{prop.subtitle}</Text>
+//                 <View style={{ marginTop: moderateScale(10), display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+//                     <Text style={{ fontSize: moderateScale(18) }}>￥{(prop.price * prop.discount).toFixed(2)}</Text>
+//                     <Text style={{ fontSize: moderateScale(16), color: "#c8c6c6", marginLeft: moderateScale(10), textDecorationLine: 'line-through' }}>￥{(prop.price).toFixed(2)}</Text>
+//                 </View>
+//             </View>
+//         </View>)
+// }
 
 
 const styles = StyleSheet.create({

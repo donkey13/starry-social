@@ -18,11 +18,12 @@ export type IconProps = {
 export type ProductDetailProp = {
     id: string,
     title: string,
-    price: number,
-    discount: number,
+    price: number | undefined,
+    discount: number | undefined,
     subtitle: string,
     productTitleImage: string,
-    productImages: string[]
+    productImages: string[] | undefined,
+    type: number | undefined
 }
 
 export type RootStackParamList = {

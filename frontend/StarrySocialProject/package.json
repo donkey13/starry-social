@@ -19,6 +19,7 @@
     "@react-navigation/native-stack": "^7.3.24",
     "@react-navigation/stack": "^7.4.4",
     "@ui-kitten/components": "^5.3.1",
+    "@ui-kitten/metro-config": "^5.3.1",
     "react": "19.1.0",
     "react-native": "0.80.1",
     "react-native-curved-bottom-bar": "^3.5.1",

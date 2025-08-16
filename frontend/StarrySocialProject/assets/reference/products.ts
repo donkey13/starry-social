@@ -10,7 +10,8 @@ export default
             "productImages": [
                 "../assets/temporary_images/product_images/steam_deck_des_1.jpg",
                 "../assets/temporary_images/product_images/steam_deck_des_2.jpg"
-            ]
+            ],
+            type: 1
         },
         {
             "id": "002",
@@ -22,7 +23,8 @@ export default
             "productImages": [
                 "../assets/temporary_images/product_images/steam_deck_des_1.jpg",
                 "../assets/temporary_images/product_images/steam_deck_des_2.jpg"
-            ]
+            ],
+            type: 1
         },
         {
             "id": "003",
@@ -34,6 +36,7 @@ export default
             "productImages": [
                 "../assets/temporary_images/product_images/steam_deck_des_1.jpg",
                 "../assets/temporary_images/product_images/steam_deck_des_2.jpg"
-            ]
+            ],
+            type: 1
         }
     ]
