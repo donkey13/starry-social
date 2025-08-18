@@ -169,7 +169,9 @@ export default function HomeScreen({ navigation }: Props) {
                     </View>
                     <View style={[styles.common, styles.userView]}>
                         <View style={styles.userView}>
-                            <Avatar size='giant' source={require('../assets/mock_avatar.png')} />
+                            <Avatar size='giant' source={{
+                                uri: 'https://img2.baidu.com/it/u=1137101923,166953968&fm=253&app=138&f=JPEG?w=500&h=500',
+                            }} />
                             <View
                                 style={{
                                     marginLeft: moderateScale(15),
@@ -180,7 +182,7 @@ export default function HomeScreen({ navigation }: Props) {
                                     marginTop: moderateScale(4)
                                 }}
                             >
-                                <Text style={{ fontSize: moderateScale(18), fontWeight: 'medium' }}>负势</Text>
+                                <Text style={{ fontSize: moderateScale(18), fontWeight: 'medium' }}>我是一只蜗牛</Text>
                                 <UserLevelImage level={1} style={styles.userLevel} />
                             </View>
                         </View>
