@@ -143,7 +143,11 @@ const SearchResultComponent = ({ navigation }: SubProps) => {
             {/* details component, re-rendering when tabBar changed */}
             <View>
                 {
-                    (selectedIndex == 0 ? <SearchPostComponent data={typedHostSearchedPosts} /> : selectedIndex == 1 ? <SearchPostComponent data={typedHostSearchedItems} /> : selectedIndex == 2 ? <SearchUserComponent /> : <SearchHistoryComponent showHistory={false} navigation={navigation} />)
+                    (selectedIndex == 0 ?
+                        <SearchPostComponent navigation={navigation} data={typedHostSearchedPosts} /> :
+                        selectedIndex == 1 ? <SearchPostComponent navigation={navigation} data={typedHostSearchedItems} /> :
+                            selectedIndex == 2 ? <SearchUserComponent />
+                                : <SearchHistoryComponent showHistory={false} navigation={navigation} />)
                 }
             </View>
         </View>
@@ -188,17 +192,19 @@ const SearchUserComponent = () => {
 }
 
 type SearchedPostAndItemType = {
-    data: ProductDetailProp[]
+    data: ProductDetailProp[],
+    navigation: NativeStackNavigationProp<any>
 }
 
 // 2. when client tap the Post tab, display the searched posts on SearchPostComponent
 //    the SearchPostComponent will handle both Posts and Products result
-const SearchPostComponent = ({ data }: SearchedPostAndItemType) => {
+const SearchPostComponent = ({ data, navigation }: SearchedPostAndItemType) => {
     return (
         <View style={styles.productList}>
             {
                 data.map((element: ProductDetailProp) => (
                     <ProductContainer
+                        navigation={navigation}
                         key={element.id}
                         {...element}
                     />

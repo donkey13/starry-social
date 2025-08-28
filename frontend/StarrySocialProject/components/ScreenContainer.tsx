@@ -7,10 +7,11 @@ type Props = {
     padding?: number;
     style?: any;
     scroll?: boolean;
+    isWhite?: boolean
 };
 
 
-const ScreenContainer: React.FC<Props> = ({ children, padding = 0, style }) => {
+const ScreenContainer: React.FC<Props> = ({ children, padding = 0, style, isWhite }) => {
     const insets = useSafeAreaInsets();
 
     return (
@@ -22,8 +23,8 @@ const ScreenContainer: React.FC<Props> = ({ children, padding = 0, style }) => {
                     paddingBottom: insets.bottom + padding,
                     paddingHorizontal: padding,
                 },
+                isWhite ? styles.containerWhite : styles.container,
                 style,
-                styles.container,
             ]}
         >
             {children}
@@ -35,6 +36,9 @@ const styles = StyleSheet.create({
     container: {
         backgroundColor: '#f6f6f6',
     },
+    containerWhite: {
+        backgroundColor: 'white',
+    }
 });
 
 export default ScreenContainer;

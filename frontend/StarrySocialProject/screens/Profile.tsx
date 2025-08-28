@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
         height: 25,
     },
     container: {
-        maxHeight: 200,
+        maxHeight: 300,
         marginTop: moderateScale(10),
         borderRadius: moderateScale(12)
     },

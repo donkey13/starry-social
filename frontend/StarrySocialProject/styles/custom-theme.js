@@ -8,4 +8,5 @@ export default customTheme = {
     'color-primary-700': '#B19529',
     'color-primary-800': '#91761B',
     'color-primary-900': '#7A6211',
+    
 };

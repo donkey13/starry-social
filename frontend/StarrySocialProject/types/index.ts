@@ -23,16 +23,29 @@ export type ProductDetailProp = {
     subtitle: string,
     productTitleImage: string,
     productImages?: string[] | undefined,
-    type?: number | undefined
+    type?: number | undefined,
+    publisher?: string | undefined,
+    publisherAvatar?: string | undefined,
+    description?: string | undefined
 }
 
 export type RootStackParamList = {
     MainTabs: undefined;
     Search: undefined;
+    Detail: undefined;
 };
 
 export type GradientTextProp = {
     content: string,
     colors: string[],
     fontSize: number
+}
+
+export type Comment = {
+    avatar: string,
+    publisher: string,
+    content: string,
+    publishTime: string,
+    likes: number,
+    isLike: boolean
 }
