@@ -9,7 +9,7 @@ import { levelImages } from '../types'
 import ProductContainer from '../components/ProductContainer.tsx';
 
 // mock product list
-import products from '../assets/reference/Products.ts'
+import products from '../assets/reference/Product.ts'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types/index.ts'
 
