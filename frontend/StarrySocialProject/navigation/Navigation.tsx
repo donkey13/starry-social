@@ -8,6 +8,7 @@ import ProfileScreen from '../screens/Profile';
 import SellScreen from '../screens/SellScreen';
 import Search from '../screens/Search'
 import Detail from '../screens/Detail'
+import AddressPickup from '../screens/AddressPickup'
 import SellSVG from '../assets/sell_index.svg';
 import { createStackNavigator } from '@react-navigation/stack';
 
@@ -93,6 +94,7 @@ export const AppNavigator = () => (
             <Stack.Screen name="MainTabs" component={BottomTabs} />
             <Stack.Screen name="Search" component={Search} />
             <Stack.Screen name='Detail' component={Detail}></Stack.Screen>
+            <Stack.Screen name='AddressPickup' component={AddressPickup}></Stack.Screen>
         </Stack.Navigator>
     </NavigationContainer>
 );

@@ -132,15 +132,21 @@ export default function HomeScreen({ navigation }: Props) {
         </TouchableOpacity>
     );
 
+    const pickAddress = (navigation: HomeScreenNavigationProp) => {
+        navigation.navigate("AddressPickup")
+    }
+
 
     return (
         <ScreenContainer>
             <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: moderateScale(50) }} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}>
                 <View style={{ padding: moderateScale(16) }}>
-                    <View style={styles.row}>
-                        <IconSimpleUsageShowcase name='pin-outline' />
-                        <Text style={{ fontSize: moderateScale(17), marginLeft: 10 }}>白桦林居</Text>
-                    </View>
+                    <TouchableOpacity onPress={() => pickAddress(navigation)}>
+                        <View style={styles.row}>
+                            <IconSimpleUsageShowcase name='pin-outline' />
+                            <Text style={{ fontSize: moderateScale(17), marginLeft: 10 }}>白桦林居</Text>
+                        </View>
+                    </TouchableOpacity>
                     <View style={[styles.common, styles.userView]}>
                         <View style={styles.userView}>
                             <Avatar size='giant' source={{
